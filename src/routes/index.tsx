@@ -1,6 +1,6 @@
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail, Menu, Moon, Sun, X, BrainCircuit, Code2, Layers3, Database, Wrench } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import portrait from "@/assets/reference-portrait.webp.asset.json";
 import resume from "@/assets/main-resume.pdf.asset.json";
@@ -84,6 +84,151 @@ function SectionHeading({ number, label, title, subtitle }: { number: string; la
   return <div className="section-heading"><p className="eyebrow"><span>{number}</span><i />{label}</p><h2>{title}</h2>{subtitle && <p className="section-subtitle">{subtitle}</p>}</div>;
 }
 function Tags({ items }: { items: string[] }) { return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>; }
+
+
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+function ContactForm() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setStatus("idle");
+
+    try {
+      const formData = new FormData(form);
+
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          subject: formData.get("subject"),
+          message: formData.get("message"),
+        }),
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Message could not be sent.");
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="contact-form-wrapper contact-reveal">
+      <div className="contact-form-heading">
+        <p className="contact-form-label">SEND A MESSAGE</p>
+        <h3>Get In Touch</h3>
+        <p>
+          Have a project in mind or an opportunity to discuss?
+          Feel free to reach out.
+        </p>
+      </div>
+
+      <form className="contact-form" onSubmit={handleSubmit}>
+        <div className="contact-form-grid">
+          <div className="contact-field">
+            <label htmlFor="contact-name">Full Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              placeholder="Enter your full name"
+              autoComplete="name"
+              required
+              minLength={2}
+              maxLength={100}
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <div className="contact-field">
+            <label htmlFor="contact-email">Email Address</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              placeholder="Enter your email address"
+              autoComplete="email"
+              required
+              maxLength={254}
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <div className="contact-field contact-field-full">
+            <label htmlFor="contact-subject">Subject</label>
+            <input
+              id="contact-subject"
+              name="subject"
+              type="text"
+              placeholder="What would you like to discuss?"
+              required
+              minLength={3}
+              maxLength={150}
+              disabled={isSubmitting}
+            />
+          </div>
+
+          <div className="contact-field contact-field-full">
+            <label htmlFor="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="Write your message here..."
+              rows={6}
+              required
+              minLength={10}
+              maxLength={5000}
+              disabled={isSubmitting}
+            />
+          </div>
+        </div>
+
+        <div className="contact-form-bottom">
+          <button
+            type="submit"
+            className="contact-button contact-button-primary contact-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Sending..." : "Send Message"}
+            {!isSubmitting && <ArrowUpRight size={17} />}
+          </button>
+        </div>
+
+        <div className="contact-form-status" aria-live="polite">
+          {status === "success" && (
+            <p className="contact-success">
+              ✓ Your message has been sent successfully. Thank you for reaching out!
+            </p>
+          )}
+
+          {status === "error" && (
+            <p className="contact-error">
+              Something went wrong. Please try again or email me directly.
+            </p>
+          )}
+        </div>
+      </form>
+    </div>
+  );
+}
+
 function Portfolio() {
   const { project } = Route.useSearch();
   const active = filters.some(f => f.value === project) ? project : "all";
@@ -150,7 +295,93 @@ function Portfolio() {
     <section className="reference-wrap content-section" id="education"><SectionHeading number="05" label="Education" title="Education" /><ol className="education-list">{education.map(([period, title, focus, institution, location, result]) => <li key={title}><p className="date">{period}</p><div><h3>{title}</h3>{focus && <p>{focus}</p>}<p className="institution">{institution}</p><p>{location}</p></div><span className="completion">{result}</span></li>)}</ol></section>
     <section className="section-tint" id="certifications"><div className="reference-wrap content-section"><SectionHeading number="06" label="Certifications" title="Certifications & Continuous Learning" /><div className="certification-grid">{certificates.map(([date, type, title, detail, issuer]) => <article key={title}><div className="certificate-meta"><span>{date}</span><span>{type}</span></div><h3>{title}</h3><p>{detail}</p><p className="issuer">{issuer}</p></article>)}</div></div></section>
     <section className="online-section" id="online" aria-labelledby="online-title"><div className="reference-wrap content-section"><div className="section-heading"><p className="eyebrow"><span>07</span><i />ONLINE</p><h2 id="online-title">Find Me Across the Internet</h2><p className="section-subtitle">Connect with me, explore my technical work, and follow my journey in Generative AI.</p></div><div className="online-grid">{social.map(({ name, handle, href, brand, path }) => <a className={`online-link online-${brand}`} key={name} href={href} aria-label={name} aria-describedby={`online-${brand}-handle`} target={name === "Gmail" ? undefined : "_blank"} rel={name === "Gmail" ? undefined : "noopener noreferrer"}><span className="online-icon">{path ? <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={path} fill="currentColor" /></svg> : <Linkedin aria-hidden="true" size={28} />}</span><span className="online-name">{name}<ArrowUpRight size={12} aria-hidden="true" /></span><span className="online-tooltip" role="tooltip" id={`online-${brand}-handle`}>{handle}</span></a>)}</div></div></section>
-    <section className={`contact-section ${contactVisible ? "contact-visible" : ""}`} id="contact" aria-labelledby="contact-title"><div className="reference-wrap content-section contact-content"><div className="section-heading contact-heading contact-reveal"><p className="eyebrow"><span>08</span><i />Contact</p><h2 id="contact-title">Let's Connect</h2><p className="section-subtitle">Have an idea? Let's build something intelligent together.</p><p className="contact-description">I'm always open to discussing Generative AI, AI-powered applications, interesting projects, and opportunities to collaborate.</p></div><div className="contact-cards contact-icons">{contactLinks.map(({ name, handle, href, icon: Icon }) => <a className="contact-card contact-icon-link contact-reveal" href={href} key={name} aria-label={`${name}: ${handle}`} target={name === "Email" ? undefined : "_blank"} rel={name === "Email" ? undefined : "noopener noreferrer"}><span className="contact-card-icon"><Icon size={23} strokeWidth={1.8} aria-hidden="true" /></span></a>)}</div><div className="contact-cta contact-reveal"><div className="contact-cta-copy"><p className="contact-availability"><span aria-hidden="true" />Open to Opportunities &amp; Collaboration</p><h3>Have a project in mind?</h3><p>Let's turn your ideas into impactful AI solutions. I'm always excited to connect, learn, and build.</p></div><div className="contact-cta-actions"><a className="contact-button contact-button-primary" href={`mailto:${email}`}><Mail size={17} aria-hidden="true" />Let's Talk<ArrowUpRight size={16} aria-hidden="true" /></a><a className="contact-button contact-button-secondary" href={github} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />View GitHub<ArrowUpRight size={16} aria-hidden="true" /></a></div></div></div></section>
+
+    <section
+      className={`contact-section ${contactVisible ? "contact-visible" : ""}`}
+      id="contact"
+      aria-labelledby="contact-title"
+    >
+      <div className="reference-wrap content-section contact-content">
+
+        <div className="section-heading contact-heading contact-reveal">
+          <p className="eyebrow">
+            <span>08</span>
+            <i />
+            Contact
+          </p>
+
+          <h2 id="contact-title">Let's Connect</h2>
+
+          <p className="section-subtitle">
+            Have an idea? Let's build something intelligent together.
+          </p>
+
+          <p className="contact-description">
+            I'm always open to discussing Generative AI, AI-powered
+            applications, interesting projects, and opportunities to collaborate.
+          </p>
+        </div>
+
+        <div className="contact-cards contact-icons">
+          {contactLinks.map(({ name, handle, href, icon: Icon }) => (
+            <a
+              className="contact-card contact-icon-link contact-reveal"
+              href={href}
+              key={name}
+              aria-label={`${name}: ${handle}`}
+              target={name === "Email" ? undefined : "_blank"}
+              rel={name === "Email" ? undefined : "noopener noreferrer"}
+            >
+              <span className="contact-card-icon">
+                <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <ContactForm />
+
+        <div className="contact-cta contact-reveal">
+          <div className="contact-cta-copy">
+            <p className="contact-availability">
+              <span aria-hidden="true" />
+              Open to Opportunities &amp; Collaboration
+            </p>
+
+            <h3>Have a project in mind?</h3>
+
+            <p>
+              Let's turn your ideas into impactful AI solutions.
+              I'm always excited to connect, learn, and build.
+            </p>
+          </div>
+
+          <div className="contact-cta-actions">
+            <a
+              className="contact-button contact-button-primary"
+              href={`mailto:${email}`}
+            >
+              <Mail size={17} aria-hidden="true" />
+              Let's Talk
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+
+            <a
+              className="contact-button contact-button-secondary"
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={17} aria-hidden="true" />
+              View GitHub
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <footer className="reference-wrap reference-footer"><p>© {new Date().getFullYear()} Sai Chandu Eerpina</p><p>GenAI Developer · Building with purpose.</p><a href="#home">Back to top ↑</a></footer>
   </main>;
 }
