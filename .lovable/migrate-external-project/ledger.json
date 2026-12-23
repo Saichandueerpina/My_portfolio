@@ -1,0 +1,33 @@
+{
+  "source": "https://eerpinasaichandu.lovable.app/",
+  "capabilities": [
+    {
+      "capability": "Single-page portfolio, navigation, theme, project filters",
+      "source": "Published page",
+      "outcome": "Recreate in current project",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Portrait and resume bytes",
+      "source": "Published asset links",
+      "outcome": "Upload to current project assets",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Contact form",
+      "source": "Published page form",
+      "outcome": "Direct email and social links provided; original form delivery service could not be confirmed. No simulated form shipped.",
+      "status": "pending",
+      "next_action": "Confirm original delivery provider if direct sending is required"
+    },
+    {
+      "capability": "Database, accounts, payments, callbacks, schedules",
+      "source": "Published content",
+      "outcome": "No visible account or data-backed capability detected; private implementation unavailable",
+      "status": "not_applicable",
+      "next_action": null
+    }
+  ]
+}
