@@ -1,29 +1,64 @@
-# Welcome to your Lovable project
+# Sai Chandu Eerpina – Personal Portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Welcome to my personal portfolio repository! 👋
 
-## Build with Lovable
+I developed this portfolio website to showcase my technical skills, projects, education, certifications, and professional journey as a **GenAI Developer and Data Science graduate**.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+The website provides an overview of my work, technical interests, and experience in Artificial Intelligence and software development.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## 🚀 Features
 
-## Development
+- **About Me:** Introduction and professional background.
+- **Skills:** Technical skills and technologies.
+- **Projects:** Showcase of my personal and academic projects.
+- **Experience:** Internship and learning experience.
+- **Certifications:** Professional courses and achievements.
+- **Resume:** View and download my resume.
+- **Contact:** Connect with me for opportunities and collaborations.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## 🛠️ Tech Stack
 
-```sh
-git clone <this-repository-url>
+- React.js
+- TypeScript
+- TanStack Start
+- Tailwind CSS
+- HTML5
+- CSS3
+- JavaScript
+- Git & GitHub
+
+## 💻 Run Locally
+
+To run this project on your local machine:
+
+```bash
+# Clone the repository
+git clone <your-repository-url>
+
+# Navigate to the project folder
 cd <repository-name>
-npm i
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
 ```
 
-## Built with
+Open the local URL displayed in your terminal to view the website.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## 🌐 Portfolio
+
+**Live Website:** https://saichandueerpina.com
+
+## 📬 Connect With Me
+
+- **LinkedIn:** https://linkedin.com/in/sai-chandu203620/
+- **GitHub:** https://github.com/Saichandueerpina
+- **Email:** [Your Email Address]
+
+---
+
+⭐ If you find my portfolio interesting, feel free to explore my projects and connect with me!
+
+**Developed by Sai Chandu Eerpina**
