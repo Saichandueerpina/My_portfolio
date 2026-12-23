@@ -55,7 +55,7 @@ Open the local URL displayed in your terminal to view the website.
 
 - **LinkedIn:** https://linkedin.com/in/sai-chandu203620/
 - **GitHub:** https://github.com/Saichandueerpina
-- **Email:** [Your Email Address]
+- **Email:** esaichandu203620@gmail.com
 
 ---
 
