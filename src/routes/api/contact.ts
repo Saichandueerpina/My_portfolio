@@ -14,7 +14,7 @@ export const Route = createFileRoute("/api/contact")({
         handlers: {
             POST: async ({ request }) => {
                 try {
-                    const apiKey = process.env.EMAILVYN_API_KEY;
+                    const apiKey = process.env["EMAILVYN_API_KEY"];
 
                     if (!apiKey) {
                         return Response.json(
@@ -58,10 +58,14 @@ export const Route = createFileRoute("/api/contact")({
                         }
                     );
 
+
                     if (!emailResponse.ok) {
+                        const errorDetails = await emailResponse.text();
+
                         console.error(
                             "EmailVyn request failed:",
-                            emailResponse.status
+                            emailResponse.status,
+                            errorDetails
                         );
 
                         return Response.json(
@@ -69,6 +73,7 @@ export const Route = createFileRoute("/api/contact")({
                             { status: 502 }
                         );
                     }
+
 
                     return Response.json({ success: true });
                 } catch (error) {
