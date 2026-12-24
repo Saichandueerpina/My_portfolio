@@ -86,7 +86,6 @@ function SectionHeading({ number, label, title, subtitle }: { number: string; la
 function Tags({ items }: { items: string[] }) { return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>; }
 
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
 
 function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -102,18 +101,17 @@ function ContactForm() {
     try {
       const formData = new FormData(form);
 
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           name: formData.get("name"),
           email: formData.get("email"),
           subject: formData.get("subject"),
           message: formData.get("message"),
         }),
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
       });
 
       if (!response.ok) {
@@ -128,6 +126,9 @@ function ContactForm() {
       setIsSubmitting(false);
     }
   }
+
+  // Keep your existing return (...) JSX here, unchanged.
+
 
   return (
     <div className="contact-form-wrapper contact-reveal">
