@@ -278,7 +278,16 @@ function Portfolio() {
   return <main data-hydrated={hydrated} className={`reference-portfolio ${dark ? "reference-dark" : ""}`}>
     <a className="skip-link" href="#about">Skip to content</a>
     <header className="reference-header"><div className="reference-wrap header-inner">
-      <a className="wordmark" href="#home"><span>SC</span><strong>SAI CHANDU EERPINA</strong></a>
+      <a className="wordmark" href="#home">
+        <img
+          src="/profile.png"
+          alt="Sai Chandu Eerpina"
+          className="w-9 h-9 rounded-full object-cover shrink-0"
+        />
+
+
+        <strong>SAI CHANDU EERPINA</strong>
+      </a>
       <nav aria-label="Main navigation" className="desktop-navigation">{nav.map(item => <a key={item} aria-current={activeSection === item.toLowerCase() ? "location" : undefined} href={`#${item.toLowerCase()}`}>{item}</a>)}</nav>
       <div className="header-actions"><button className="icon-button" type="button" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} aria-pressed={dark} onClick={() => setDark(!dark)}>{dark ? <Sun size={16} /> : <Moon size={16} />}</button><a className="button primary header-resume" href={resume.url} download="Sai_Chandu_Resume.pdf"><Download size={14} /> Resume</a><button className="icon-button menu-button" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={18} /> : <Menu size={18} />}</button></div>
     </div>{menuOpen && <nav className="mobile-navigation reference-wrap" aria-label="Mobile navigation">{nav.map(item => <a key={item} aria-current={activeSection === item.toLowerCase() ? "location" : undefined} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}</nav>}</header>
