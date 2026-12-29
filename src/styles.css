@@ -2588,3 +2588,87 @@
     width: 100%;
   }
 }
+
+
+
+.portrait-frame {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.portrait-tagline {
+  color: #1d4ed8;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 5px rgba(29, 78, 216, 0.8),
+    0 0 12px rgba(29, 78, 216, 0.7),
+    0 0 22px rgba(30, 64, 175, 0.6);
+  animation: portraitGlow 2s ease-in-out infinite alternate;
+}
+
+.portrait-tagline span {
+  color: #60a5fa;
+  margin: 0 8px;
+}
+
+@keyframes portraitGlow {
+  from {
+    text-shadow: 0 0 5px rgba(29, 78, 216, 0.5);
+  }
+
+  to {
+    text-shadow:
+      0 0 8px rgba(29, 78, 216, 1),
+      0 0 18px rgba(29, 78, 216, 0.9),
+      0 0 28px rgba(30, 64, 175, 0.8);
+  }
+}
+
+.technology-strip .reference-wrap li {
+
+  font-size: 15px;
+  font-weight: 250;
+  line-height: 1.0;
+}
+
+.technology-strip .reference-wrap li {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  transition: all 0.25s ease;
+}
+
+/* Individual technology colors */
+.technology-strip .reference-wrap li:nth-child(1) {
+  color: #2563EB;
+}
+
+.technology-strip .reference-wrap li:nth-child(2) {
+  color: #7C3AED;
+}
+
+.technology-strip .reference-wrap li:nth-child(3) {
+  color: #0891B2;
+}
+
+.technology-strip .reference-wrap li:nth-child(4) {
+  color: #0D9488;
+}
+
+.technology-strip .reference-wrap li:nth-child(5) {
+  color: #6366F1;
+}
+
+.technology-strip .reference-wrap li:nth-child(6) {
+  color: #D97706;
+}
+
+/* Subtle hover effect */
+.technology-strip .reference-wrap li:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
